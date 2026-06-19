@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>罗嘉樊 — 声乐歌剧</title>
+
+    <!-- Google Fonts: Cormorant Garamond (elegant serif) + Noto Sans SC (clean Chinese) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #1a1a1a;
+            --white: #fafaf8;
+            --gold: #bfa55d;
+            --gold-light: #d4c08b;
+            --gold-dark: #8b7440;
+            --cream: #f5f0e8;
+            --gray: #6b6b6b;
+            --gray-light: #e8e5df;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 300;
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Typography ── */
+        .serif { font-family: 'Noto Serif SC', 'Cormorant Garamond', serif; }
+        .sans  { font-family: 'Noto Sans SC', sans-serif; }
+
+        h1, h2, h3, h4 { font-family: 'Noto Serif SC', serif; font-weight: 500; }
+        h2 {
+            font-size: 2rem;
+            letter-spacing: 0.06em;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0.8rem auto 0;
+        }
+
+        /* ── Nav ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+            height: 72px;
+            background: rgba(250,250,248,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s, background 0.3s;
+        }
+        nav.scrolled {
+            border-bottom-color: var(--gray-light);
+            background: rgba(250,250,248,0.98);
+        }
+        .nav-logo {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.25rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: var(--black);
+            text-decoration: none;
+        }
+        .nav-logo::before {
+            content: '♫ ';
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 0.875rem;
+            letter-spacing: 0.06em;
+            font-weight: 400;
+            transition: color 0.25s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.25s;
+        }
+        .nav-links a:hover { color: var(--black); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-toggle { display: none; }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #fafaf8 0%, #f0ece0 100%);
+        }
+
+        /* Opera curtain motif — top */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 200px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(191,165,93,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Decorative musical staff lines */
+        .staff-lines {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 18%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+        .staff-lines span {
+            display: block;
+            width: 280px;
+            height: 1px;
+            background: var(--gold-dark);
+        }
+        .staff-lines span:nth-child(3) { width: 260px; }
+
+        /* Floating music notes */
+        .music-note {
+            position: absolute;
+            font-size: 2.5rem;
+            color: var(--gold);
+            opacity: 0.10;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        .music-note:nth-child(1) { top: 22%; left: 10%; animation-delay: 0s; font-size: 3rem; }
+        .music-note:nth-child(2) { top: 28%; right: 12%; animation-delay: 1.5s; font-size: 2rem; }
+        .music-note:nth-child(3) { top: 55%; left: 8%; animation-delay: 3s; font-size: 2.2rem; }
+        .music-note:nth-child(4) { top: 50%; right: 10%; animation-delay: 4.5s; font-size: 2.8rem; }
+        .music-note:nth-child(5) { bottom: 18%; left: 20%; animation-delay: 2s; font-size: 1.8rem; }
+        .music-note:nth-child(6) { bottom: 22%; right: 18%; animation-delay: 5s; font-size: 2.4rem; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33%  { transform: translateY(-18px) rotate(3deg); }
+            66%  { transform: translateY(-8px) rotate(-2deg); }
+        }
+
+        .hero-ornament {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-ornament::before {
+            content: '🎭';
+            font-size: 3rem;
+            opacity: 0.55;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--black);
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 span {
+            display: block;
+            font-size: 1rem;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--gold-dark);
+            margin-top: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        .hero-tagline {
+            margin-top: 1.5rem;
+            font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--gray);
+            letter-spacing: 0.04em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-divider {
+            width: 100px;
+            height: 1px;
+            background: var(--gold);
+            margin: 2rem auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.75rem 2.5rem;
+            border: 1px solid var(--gold);
+            color: var(--gold-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            font-weight: 400;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-cta:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        /* ── Sections ── */
+        section {
+            padding: 6rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-alt {
+            background: var(--cream);
+            max-width: none;
+        }
+        .section-alt > .section-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ── About ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .about-text {
+            font-size: 0.95rem;
+            color: #3a3a3a;
+            line-height: 2;
+        }
+        .about-text .lead {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: var(--black);
+            margin-bottom: 1.2rem;
+        }
+        .info-list {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+        }
+        .info-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+        }
+        .info-list .label {
+            font-weight: 400;
+            color: var(--gold-dark);
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+            min-width: 70px;
+        }
+        .info-list .value {
+            color: var(--black);
+        }
+
+        /* ── Education ── */
+        .timeline { position: relative; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 1px;
+            background: var(--gold-light);
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+            padding-bottom: 3rem;
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -4px; top: 6px;
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+        .timeline-date {
+            font-size: 0.8rem;
+            color: var(--gold-dark);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+        }
+        .timeline-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--black);
+            margin-bottom: 0.2rem;
+        }
+        .timeline-sub {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* ── Courses ── */
+        .courses-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            justify-content: center;
+        }
+        .course-tag {
+            padding: 0.45rem 1.2rem;
+            background: transparent;
+            border: 1px solid var(--gray-light);
+            font-size: 0.85rem;
+            color: var(--gray);
+            letter-spacing: 0.04em;
+            transition: all 0.25s;
+        }
+        .course-tag:hover {
+            border-color: var(--gold);
+            color: var(--gold-dark);
+        }
+
+        /* ── Awards ── */
+        .awards-list {
+            display: grid;
+            gap: 1.25rem;
+        }
+        .award-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            padding: 1.5rem;
+            background: var(--white);
+            border-left: 3px solid var(--gold-light);
+            transition: border-color 0.3s;
+        }
+        .award-card:hover { border-left-color: var(--gold); }
+        .award-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+        .award-info h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        .award-info p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        .award-rank {
+            display: inline-block;
+            padding: 0.15rem 0.7rem;
+            background: var(--gold);
+            color: var(--white);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            margin-top: 0.4rem;
+        }
+
+        /* ── Experience ── */
+        .exp-card {
+            padding: 2rem;
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            margin-bottom: 1.5rem;
+            transition: box-shadow 0.3s;
+        }
+        .exp-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .exp-year {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 500;
+            color: var(--gold);
+            opacity: 0.4;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .exp-card p {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            color: #3a3a3a;
+        }
+        .exp-card strong {
+            font-weight: 500;
+            color: var(--black);
+        }
+
+        /* ── Contact ── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .contact-info h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        .contact-info ul {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+        }
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+        }
+        .contact-icon {
+            width: 36px; height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            border-radius: 50%;
+            background: var(--cream);
+            flex-shrink: 0;
+        }
+        .qr-box {
+            text-align: center;
+        }
+        .qr-card {
+            display: inline-block;
+            padding: 2rem;
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            position: relative;
+        }
+        .qr-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid var(--gold-light);
+            pointer-events: none;
+        }
+        .qr-card img {
+            width: 180px;
+            height: 180px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+        .qr-card p {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--gray);
+            letter-spacing: 0.06em;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--gray-light);
+            font-size: 0.8rem;
+            color: var(--gray);
+            letter-spacing: 0.05em;
+        }
+        footer .gold-dot {
+            display: inline-block;
+            width: 6px; height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            margin: 0 0.6rem;
+            vertical-align: middle;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            nav { padding: 0 1.5rem; }
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0; right: 0;
+                background: rgba(250,250,248,0.98);
+                backdrop-filter: blur(12px);
+                padding: 1.5rem;
+                gap: 1.25rem;
+                border-bottom: 1px solid var(--gray-light);
+            }
+            .nav-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: var(--black);
+                padding: 0.25rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero h1 { font-size: 2.2rem; }
+            section { padding: 4rem 1.25rem; }
+            .section-alt > .section-inner { padding: 0; }
+
+            .qr-box { order: -1; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; letter-spacing: 0.08em; }
+            .hero-cta { padding: 0.6rem 1.8rem; font-size: 0.8rem; }
+            .timeline-item { padding-left: 2rem; }
+            h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── Navigation ── -->
+    <nav id="nav">
+        <a href="#" class="nav-logo">罗嘉樊</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">关于</a></li>
+            <li><a href="#education">教育</a></li>
+            <li><a href="#awards">荣誉</a></li>
+            <li><a href="#experience">经历</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </nav>
+
+    <!-- ── Hero ── -->
+    <header class="hero" id="home">
+
+        <!-- Floating music notes -->
+        <span class="music-note">♪</span>
+        <span class="music-note">♫</span>
+        <span class="music-note">♩</span>
+        <span class="music-note">♪</span>
+        <span class="music-note">♬</span>
+        <span class="music-note">♩</span>
+
+        <!-- Staff lines decoration -->
+        <div class="staff-lines">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="hero-ornament"></div>
+        <h1>罗 嘉 樊<span>男高音 · 声乐歌剧</span></h1>
+        <p class="hero-tagline">用声音描绘灵魂的轮廓</p>
+        <div class="hero-divider"></div>
+        <a href="#about" class="hero-cta">了解更多</a>
+    </header>
+
+    <!-- ── About ── -->
+    <section id="about">
+        <h2>个人简介</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p class="lead">一名热爱歌剧艺术的声乐表演者，<br>致力于用声音传递情感与美。</p>
+                <p>
+                    毕业于四川音乐学院声乐歌剧系，师从多位中外著名歌唱家。
+                    专注于歌剧咏叹调的演绎与研究，在国内外多项声乐比赛中获得优异成绩。
+                    舞台经验丰富，具备扎实的声乐功底与艺术修养，
+                    始终追求技术与表现力的完美统一。
+                </p>
+            </div>
+            <ul class="info-list">
+                <li>
+                    <span class="label">姓名</span>
+                    <span class="value">罗嘉樊</span>
+                </li>
+                <li>
+                    <span class="label">出生</span>
+                    <span class="value">2003.03.08</span>
+                </li>
+                <li>
+                    <span class="label">年龄</span>
+                    <span class="value">23 岁</span>
+                </li>
+                <li>
+                    <span class="label">电话</span>
+                    <span class="value">15920218192</span>
+                </li>
+                <li>
+                    <span class="label">邮箱</span>
+                    <span class="value">2682199392@qq.com</span>
+                </li>
+                <li>
+                    <span class="label">学历</span>
+                    <span class="value">本科</span>
+                </li>
+                <li>
+                    <span class="label">现居</span>
+                    <span class="value">广东省东莞市</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ── Education ── -->
+    <section id="education" class="section-alt">
+        <div class="section-inner">
+            <h2>教育背景</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2021.09 — 2025.06</div>
+                    <div class="timeline-title">四川音乐学院</div>
+                    <div class="timeline-sub">声乐歌剧系 · 本科</div>
+                </div>
+            </div>
+
+            <h3 style="text-align:center; font-weight:400; font-size:1rem; margin:3rem 0 1.5rem; color:var(--gray); letter-spacing:0.06em;">主修课程</h3>
+            <div class="courses-grid">
+                <span class="course-tag">声乐</span>
+                <span class="course-tag">艺术指导</span>
+                <span class="course-tag">合唱</span>
+                <span class="course-tag">舞台表演</span>
+                <span class="course-tag">台词</span>
+                <span class="course-tag">视唱练耳</span>
+                <span class="course-tag">艺术概论</span>
+                <span class="course-tag">乐理</span>
+                <span class="course-tag">和声学</span>
+                <span class="course-tag">曲式分析</span>
+                <span class="course-tag">中西方音乐史</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Awards ── -->
+    <section id="awards">
+        <h2>荣誉奖项</h2>
+        <div class="awards-list">
+            <div class="award-card">
+                <div class="award-icon">🏆</div>
+                <div class="award-info">
+                    <h4>2025年中韩国际声乐比赛</h4>
+                    <p>歌剧咏叹调大学组</p>
+                    <span class="award-rank">一等奖</span>
+                </div>
+            </div>
+            <div class="award-card">
+                <div class="award-icon">🥈</div>
+                <div class="award-info">
+                    <h4>第十一届国际声乐公开赛</h4>
+                    <p>歌剧咏叹调专题组</p>
+                    <span class="award-rank">二等奖</span>
+                </div>
+            </div>
+            <div class="award-card">
+                <div class="award-icon">⭐</div>
+                <div class="award-info">
+                    <h4>2022年勤工助学工作岗位</h4>
+                    <p>四川音乐学院</p>
+                    <span class="award-rank">先进个人</span>
+                </div>
+            </div>
+            <div class="award-card">
+                <div class="award-icon">🌟</div>
+                <div class="award-info">
+                    <h4>2022年"5·25"大学生心理健康活动</h4>
+                    <p>四川音乐学院</p>
+                    <span class="award-rank">先进个人</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Experience ── -->
+    <section id="experience" class="section-alt">
+        <div class="section-inner">
+            <h2>专业经历</h2>
+            <div class="exp-card">
+                <div class="exp-year">2025</div>
+                <p>
+                    作为著名女高音歌唱家 <strong>Norah Amsellem</strong> 老师大师课正式学员，
+                    获得专业指导与肯定。
+                </p>
+            </div>
+            <div class="exp-card">
+                <div class="exp-year">2020</div>
+                <p>
+                    作为著名男高音歌唱家 <strong>张喜秋</strong> 老师大师课正式学员，
+                    获得专业指导与肯定。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section id="contact">
+        <h2>联系方式</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>期待与您交流</h3>
+                <ul>
+                    <li>
+                        <span class="contact-icon">📞</span>
+                        <span>15920218192</span>
+                    </li>
+                    <li>
+                        <span class="contact-icon">✉️</span>
+                        <span>2682199392@qq.com</span>
+                    </li>
+                    <li>
+                        <span class="contact-icon">📍</span>
+                        <span>广东省东莞市</span>
+                    </li>
+                </ul>
+                <p style="margin-top:2rem; font-size:0.85rem; color:var(--gray); line-height:1.8;">
+                    如果您对我的专业背景感兴趣，<br>
+                    欢迎通过以上方式与我联系。<br>
+                    期待与您在歌剧艺术的舞台上相遇。
+                </p>
+            </div>
+            <div class="qr-box">
+                <div class="qr-card">
+                    <img
+                        src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3A%E7%BD%97%E5%98%89%E6%A8%8A%0ATEL%3A15920218192%0AEMAIL%3A2682199392%40qq.com%0AEND%3AVCARD"
+                        alt="QR Code — 罗嘉樊 vCard"
+                        width="180" height="180"
+                    >
+                    <p>扫描二维码保存联系方式</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Footer ── -->
+    <footer>
+        <p>♫<span class="gold-dot"></span>罗嘉樊<span class="gold-dot"></span>♫</p>
+        <p style="margin-top:0.4rem;">罗嘉樊 · 声乐歌剧</p>
+    </footer>
+
+    <!-- ── Scripts ── -->
+    <script>
+        // Navbar scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Mobile nav toggle
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        toggle.addEventListener('click', () => {
+            links.classList.toggle('open');
+        });
+
+        // Close mobile nav on link click
+        links.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => links.classList.remove('open'));
+        });
+
+        // Fade in sections on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('section, .exp-card, .award-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
